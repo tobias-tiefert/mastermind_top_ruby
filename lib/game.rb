@@ -2,31 +2,52 @@ class Game
   MAX_ROUNDS = 12
   COLOR_CHOICES = %w[Red Blue Yellow Green White Black].freeze
 
-  attr_reader :rounds, :setter, :winner
+  attr_reader :rounds, :setter, :breaker, :winner, :mode
 
   def self.color_choices
     COLOR_CHOICES
   end
 
   def initialize
-    initialize_players('Computer', 'User')
+    get_mode
+    @winner = nil
+    start_game(@mode)
+  end
+
+  private
+
+  def get_mode
+    puts 'Do you want to try to crack the code (1) or set the code (2)'
+    puts 'Type the coresponding number'
+    loop do
+      @mode = gets.chomp.to_i
+      break if @mode == 1 || @mode == 2
+
+      puts 'Please choose either option 1 or option 2'
+    end
+  end
+
+  def start_game(mode)
+    initialize_players(mode)
     initialize_rounds
     initialize_board
     play_game
   end
 
-  private
-
   # Initialize Methods
   def initialize_board
     @board = Board.new('board', self)
-    @board.draw_board
   end
 
-  def initialize_players(name1, name2)
-    @setter = Setter.new(name1)
-    @breaker = Breaker.new(name2)
-    @winner = nil
+  def initialize_players(mode)
+    case mode
+    when 1
+      @setter = ComputerSetter.new('The Computer')
+      @breaker = HumanBreaker.new('You')
+    when 2
+      @setter = HumanSetter.new('You')
+      @breaker = ComputerBreaker.new('The Computer')
+    end
   end
 
   def initialize_rounds
@@ -52,13 +73,13 @@ class Game
       @winner = @breaker
       @board.draw_board
       puts '--------------------'
-      puts '| You won the game |'
+      puts "| #{@breaker.name} won the game |"
       puts '--------------------'
     elsif @current_round == 12
       @winner = @setter
       @board.draw_board
       puts '------------------------------'
-      puts "| The #{@setter.name} won the game |"
+      puts "| #{@setter.name} won the game |"
       puts '------------------------------'
     end
   end

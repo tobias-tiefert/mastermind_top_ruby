@@ -21,8 +21,18 @@ class Round
   end
 
   def get_breaker_choice
-    @code.length.times { @code.pop }
-    loop_breaker_question
+    @code.length.times { @code.pop } # empty the empty default answer for the round
+    case @game.mode
+    when 1
+      loop_breaker_question
+    when 2
+      get_computer_breaker_code
+    end
+  end
+
+  def get_computer_breaker_code
+    @code = @game.breaker.guess_code
+    @feedback = @game.setter.give_feedback(@code)
   end
 
   def loop_breaker_question

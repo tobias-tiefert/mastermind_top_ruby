@@ -1,0 +1,2 @@
+class HumanBreaker < Breaker
+end
