@@ -11,7 +11,7 @@ class ComputerBreaker < Breaker
         @black = create_color_hash('black'),
         @white = create_color_hash('white')
       ],
-      untested: %w[Red Blue Yellow Green Black White],
+      untested: Game.color_choices.shuffle,
       in_evaluation: [],
       excluded: [],
       included: []
