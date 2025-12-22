@@ -412,7 +412,7 @@ class ComputerBreaker < Breaker
   def to_false(color, positions)
     color_hash = translate_colors(color)
     positions.each do |position|
-      unless color_hash[:positions][position][:if_false].empty?
+      unless color_hash[:positions][position] == false || color_hash[:positions][position][:if_false].empty?
         positions.each do |position|
           run_if_false(color, position)
         end
