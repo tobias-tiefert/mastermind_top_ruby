@@ -31,8 +31,9 @@ class Round
   end
 
   def get_computer_breaker_code
-    @code = @game.breaker.guess_code
+    @code = @game.breaker.code
     @feedback = @game.setter.give_feedback(@code)
+    @game.breaker.analyze(@code, @feedback)
   end
 
   def loop_breaker_question
